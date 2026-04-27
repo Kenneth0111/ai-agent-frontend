@@ -88,7 +88,12 @@ const props = defineProps({
   placeholder: { type: String, default: '输入你的消息...' }
 })
 
-const md = new MarkdownIt({ html: false, linkify: true, breaks: true })
+const md = new MarkdownIt({
+  html: true,
+  linkify: true,
+  breaks: true,
+  typographer: true
+})
 
 const messages = ref([])
 const inputText = ref('')
@@ -100,8 +105,18 @@ let currentEventSource = null
 
 const canSend = computed(() => inputText.value.trim() && !isSending.value)
 
+const IMAGE_URL_RE = /(^|(?<=\s))(https?:\/\/[^\s<>"']+\.(?:png|jpe?g|gif|webp|svg|bmp|ico)(?:\?[^\s<>"']*)?)(\s|$)/gim
+
+function convertImageUrls(text) {
+  return text.replace(IMAGE_URL_RE, (_, before, url, after) => {
+    return `${before}![image](${url})${after}`
+  })
+}
+
 function renderMarkdown(text) {
-  return md.render(text || '')
+  if (!text) return ''
+  const processed = convertImageUrls(text)
+  return md.render(processed)
 }
 
 function scrollToBottom() {
