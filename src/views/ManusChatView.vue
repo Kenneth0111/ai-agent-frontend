@@ -11,6 +11,7 @@
 
 <script setup>
 import ChatRoom from '../components/ChatRoom.vue'
+import { API_BASE_URL } from '../config.js'
 
-const apiUrl = '/api/ai/manus/chat'
+const apiUrl = `${API_BASE_URL}/ai/manus/chat`
 </script>

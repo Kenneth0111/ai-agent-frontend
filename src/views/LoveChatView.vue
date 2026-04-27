@@ -13,8 +13,9 @@
 <script setup>
 import { ref } from 'vue'
 import ChatRoom from '../components/ChatRoom.vue'
+import { API_BASE_URL } from '../config.js'
 
-const apiUrl = '/api/ai/love_app/chat/sse'
+const apiUrl = `${API_BASE_URL}/ai/love_app/chat/sse`
 
 function generateChatId() {
   return 'love_' + Date.now() + '_' + Math.random().toString(36).substring(2, 10)
